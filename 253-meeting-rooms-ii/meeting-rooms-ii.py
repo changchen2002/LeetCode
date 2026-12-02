@@ -1,10 +1,9 @@
 class Solution:
     def minMeetingRooms(self, intervals: List[List[int]]) -> int:
-        intervals.sort(key=lambda x:x[0])
-        heap=[]
-        for interval in intervals:
-            if heap and heap[0]<=interval[0]:
-                heapq.heappop(heap)
-            heapq.heappush(heap,interval[1])
-        return len(heap)
-
+        hp=[]
+        intervals.sort()
+        for s,e in intervals:
+            if hp and hp[0]<=s:
+                heapq.heappop(hp)
+            heapq.heappush(hp,e)
+        return len(hp)
