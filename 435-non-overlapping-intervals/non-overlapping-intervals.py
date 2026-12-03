@@ -1,15 +1,13 @@
 class Solution:
-    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
+    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:
         intervals.sort()
-        res=0
-        end=float('-inf')
+        res,time=0,intervals[0][0]
         for s,e in intervals:
-            if end>s:
-                res+=1
-                end=min(end,e)
+            if s>=time:
+                time=e
             else:
-                end=e
+                res+=1
+                time=min(time,e)
         return res
 
-# [[1,2][2,3][3,4]]    [1,3]
-#    end
+
