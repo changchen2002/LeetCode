@@ -1,8 +1,7 @@
 class Solution:
-    def largestSumAfterKNegations(self, nums: List[int], k: int) -> int:
+    def largestSumAfterKNegations(self, nums: list[int], k: int) -> int:
         heapq.heapify(nums)
-        while k>0:
-            top=heapq.heappop(nums)
-            heapq.heappush(nums,-top)
-            k-=1
+        for _ in range(k):
+            num=heapq.heappop(nums)
+            heapq.heappush(nums,-num)
         return sum(nums)
